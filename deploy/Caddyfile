@@ -1,0 +1,10 @@
+# HTTPS с автоматическим сертификатом Let's Encrypt; HTTP/3 Caddy включает сам.
+# Сайт отвечает и на домене, и на www: так он доступен, пока DNS-записи расходятся по провайдерам
+{$DOMAIN}, www.{$DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	reverse_proxy frontend:80
+}

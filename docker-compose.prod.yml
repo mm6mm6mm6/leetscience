@@ -1,0 +1,32 @@
+# Боевой сервер: снаружи открыт только Caddy (80, 443 и 443/udp для HTTP/3), он получает сертификат
+# Let's Encrypt и проксирует на nginx клиента. API и MongoDB наружу не публикуются.
+# Запуск: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+services:
+  backend:
+    ports: !reset []
+    environment:
+      CLIENT_URL: https://${DOMAIN:?Задайте DOMAIN в .env},https://www.${DOMAIN}
+      TRUST_PROXY: 2
+
+  frontend:
+    ports: !reset []
+
+  caddy:
+    image: mirror.gcr.io/library/caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+
+volumes:
+  caddy_data:
+  caddy_config:

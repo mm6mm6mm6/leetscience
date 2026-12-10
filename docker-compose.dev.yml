@@ -1,0 +1,14 @@
+# MongoDB для локальной разработки (npm run dev):
+# docker compose -f docker-compose.dev.yml up -d
+# Порт 27018, чтобы не пересекаться с базой из папки LeetScience (27017).
+services:
+  mongo:
+    image: mirror.gcr.io/library/mongo:7
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongodata-dev:/data/db
+
+volumes:
+  mongodata-dev:

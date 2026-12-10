@@ -1,0 +1,11 @@
+node_modules/
+.env
+.DS_Store
+.idea/
+.vscode/
+logs/
+*.log
+req_and_recomends/
+uploads/
+# пояснительная записка и её генератор – вне репозитория
+docs/

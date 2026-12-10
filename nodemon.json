@@ -1,0 +1,3 @@
+{
+  "ignore": ["client/*", "tests/*", "uploads/*", "seed-data/*", "logs/*"]
+}
